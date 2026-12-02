@@ -1,201 +1,258 @@
-/* ====== AREA 1 ======*/
-
-
-
-/* ====== AREA 2 ======*/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ====== AREA 3 ======*/
-
-.title-container {
-  width: auto;
-  display: flex;
-  height: 25px;
-    /*delete this line later*/
-  flex-direction: row;
-  justify-content: center;
-  padding: 2px;
-  margin-bottom: 2px;
-
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
-.title-border {
-  width: auto;
-  padding: 2px 4px;
-  border: 2px solid black;
-  border-radius: 6px;
+.main-container {
+    width: 1500px;
+    height: 710px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.title-container {
+    width: fit-content;
+    height: 5%;
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    border: 3px solid black;
+    border-radius: 6px;
 }
 
 .title-text {
-  font-weight: bold;
+    font-weight: bold;
 }
 
 .wifi-logo {
-  height: 12px;
-  width: 15px;
+  height: auto;
+  width: 20px;
 }
 
-
+/* Carousel */
 .carousel-container {
-  display: flex;
-  width: auto;
-  height: 680px;
-  border: 2px solid black;
-  position: relative;
-  flex-direction: column;
+    width: 100%;
+    flex: 1;
+    border: 2px solid black;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
+
+/* Buttons */
 .button-container {
-  display: flex;
-  width: auto;
-  height: 5%;
-  position: absolute;
-  border-top: 2px solid black;
-  bottom: 0px;
-  left: 0px;
-  right: 0px;
-  justify-content: space-between;
-  box-sizing: border-box;
+    height: 7%;
+    display: flex;
+    justify-content: space-between;
 }
 
 .left-button, .right-button {
-  font-size: 16px;
+  font-size: 22px;
   background-color: lightblue;
-  padding: 5px;
+  font-weight: bold;
 }
+
 
 .minnie-container {
-  width: 100%;
-  height: 95%;
-  display: flex;
-  flex: column;
+    height: 93%;
+    border-bottom: 2px solid black;
+    display: flex;
+    flex: 1;
+    min-height: 0;
 }
 
-.left-non-interactive-container {
-  width: 25%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+/* Left and Right Minnie */
+.left-non-interactive {
+    width: 25%;
+    display: flex;
+    flex-direction: column;
 }
 
-.minnie-full-setup-container {
-  display: flex;
-  width: 100%;
-  height: 65%;
-  border-right: 2px solid black;
-  border-bottom: 2px solid black;
-  flex-direction: column;
-  gap: 2px;
+.full-minnie {
+    height: 65%;
+    display: flex;
+    border-bottom: 2px solid black;
+    border-right: 2px solid black;
+    flex-direction: column;
 }
 
-.mnnie-setup-img {
-  display: flex;
-  width: auto;
-  height: 100%;
+.full-minnie > span {
+    padding: 6px;
+    flex-shrink: 0;
 }
 
-.cartoon-full-setup-container {
-  width: 100%;
-  height: 35%;
-  border-right: 2px solid black;
-  left: 0px;
-  bottom: 0px;
+.minnie-setup-img {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    object-fit: fill;
+}
+
+.cartoon-minnie-container {
+    flex: 1;
+    border-right: 2px solid black;
 }
 
 .cartoon-img {
-  width: 100%;
-  height: 100%;
-}
-
-.right-interactive-container {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.router-container {
-  display: flex;
-  justify-content: center;
-  height: 33%;
-  border: 2px solid green;
-}
-
-.arrow-container {
-  display: flex;
-  height: 33%;
-  border: 2px solid blue;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
 }
 
 
-.laptop-minnie-container {
-  height: 34%;
-  border: 2px solid yellow;
-  display: flex;
-  justify-content: space-between;
+.right-interactive {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+}
+
+
+.top {
+    width: 100%;
+    height: 33%;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    position: relative;
+}
+
+.middle {
+    width: 100%;
+    height: 33%;
+    position: relative;
+    border-top: 2px solid black;
+    border-bottom: 2px solid black;
+}
+
+.bottom {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 15%;
 }
 
 .router {
-  width: 33%;
-  height: 100%;
-}
+    flex: 1;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    left: 20%;
 
-.laptop-and-router {
-  width: 50%;
-  height: 100%;
-  border: 1px solid purple;
-  position: relative;
-}
-
-.minnie-and-router {
-  width: 50%;
-  height: 100%;
-  border: 1px solid red;
-  position: relative;
-}
-
-.arrow-1 {
-  margin-top: 50px;
-  width: 210px;
-  height: 25px;
-  background-color: black;
-  position: absolute;
-  left: 200px;
-  top: 45px;
-  transform: rotate(-55deg);
-}
-
-.arrow-1::after {
-  content: "";
-  position: absolute;
-  width: 30px;
-  height: 30px;
-  right: 10px;
-  top: -8px;
-  border-right: 12px solid black;
-  border-bottom: 12px solid black;
-  transform: scale(1.5) rotate(-45deg);
 }
 
 .laptop {
-  width: 33%;
-  height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 .minnie {
-  width: 33%;
-  height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 
+
+.arrow-1, .arrow-2, .arrow-3, .arrow-4 {
+    width: 25%;
+    height: 100%;
+    background-color: black;
+    position: absolute;
+    clip-path: polygon(0 40%,
+    50% 40%,
+    50% 20%,
+    75% 50%,
+    50% 80%,
+    50% 60%, 
+    0 60%
+    );
+}
+
+.arrow-1 {
+    left: 25%;
+    top: 20%;
+    transform-origin: 0 75%;
+    transform: rotate(-45deg);
+}
+
+.arrow-4 {
+    left: 25%;
+    top: 20%;
+    transform: rotate(125deg);
+}
+
+.arrow-3 {
+    left: 65%;
+    top: 40%;
+    transform-origin: 0 50%;
+    transform: rotate(-125deg);
+}
+
+.arrow-2 {
+    top: 20%;
+    left: 60%;
+    transform: rotate(55deg);
+}
+
+.arrow-1::after {
+    position: absolute;
+    content: "1";
+    color: white;
+    top: 35%;
+    left: 25%;
+    font-size: 50px;
+    transform: rotate(45deg);
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+}
+
+.arrow-2::after {
+    position: absolute;
+    content: "2";
+    color: white;
+    top: 35%;
+    left: 25%;
+    transform: rotate(-55deg);
+    font-weight: bold;
+    font-size: 50px;
+    font-family: Arial, sans-serif;
+}
+
+.arrow-3::after {
+    position: absolute;
+    content: "3";
+    color: white;
+    top: 36%;
+    left: 29%;
+    transform: rotate(125deg);
+    font-weight: bold;
+    font-size: 50px;
+    font-family: Arial, sans-serif;
+}
+
+.arrow-4::after {
+    position: absolute;
+    content: "4";
+    color: white;
+    top: 37%;
+    left: 25%;
+    transform: rotate(235deg);
+    font-weight: bold;
+    font-size: 50px;
+    font-family: Arial, sans-serif;
+}
+
+.arrow-info {
+    position: absolute;
+}
