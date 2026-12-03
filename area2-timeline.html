@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Area 2 · Dedekind Timeline</title>
+<style>
+  :root {
+    --ink: #2b2118;
+    --muted: #6b5a45;
+    --accent: #8c2f1b;
+    --paper: #f8f3e6;
+    --card: #fffdf7;
+    --line: #d9c9a8;
+    --serif: "EB Garamond", Georgia, "Liberation Serif", "DejaVu Serif", serif;
+    --sans: "Public Sans", Arial, "Liberation Sans", "DejaVu Sans", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+
+  .area2 { max-width: 880px; margin: 0 auto; padding: 36px 32px 40px; }
+  .eyebrow { margin: 0 0 6px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0 0 6px; font-family: var(--serif); font-size: 34px; line-height: 1.12; }
+  .formula { margin: 0 0 24px; font-size: 17px; color: var(--muted); }
+
+  /* Scrolling timeline */
+  .track-wrap { position: relative; }
+  .track {
+    display: flex; gap: 10px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 4px 40px 16px 4px;
+    border-bottom: 3px solid var(--line);
+    scrollbar-width: thin;
+  }
+  .track-wrap::after {
+    content: ""; position: absolute; top: 0; right: 0; bottom: 3px; width: 56px;
+    background: linear-gradient(to right, rgba(248,243,230,0), var(--paper));
+    pointer-events: none;
+  }
+  .year {
+    flex: 0 0 auto; scroll-snap-align: center;
+    padding: 9px 18px; border: 2px solid #c9b48c; border-radius: 999px;
+    background: var(--card); color: var(--ink);
+    font: inherit; text-align: left; cursor: pointer;
+  }
+  .year b { display: block; font-size: 20px; }
+  .year span { font-size: 13px; color: var(--muted); }
+  .year:hover { border-color: var(--accent); }
+  .year[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fbf6ec; }
+  .year[aria-selected="true"] span { color: #f1dcc9; }
+
+  /* Event card */
+  .event {
+    margin-top: 22px; padding: 24px 26px;
+    background: var(--card); border: 2px solid #e2d6bd; border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(43,33,24,.08);
+  }
+  .event-meta { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .event h2 { margin: 6px 0 14px; font-family: var(--serif); font-size: 29px; line-height: 1.15; }
+  .event blockquote {
+    margin: 0 0 14px; padding: 8px 16px; border-left: 4px solid var(--accent);
+    font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.4;
+  }
+  .event .text { margin: 0 0 14px; font-size: 17px; line-height: 1.55; }
+  .event .source { margin: 0; font-size: 14px; color: var(--muted); }
+  .event .source a { color: var(--accent); }
+
+  /* Previous / Next */
+  .controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; }
+  .controls button {
+    padding: 12px 18px; border: 2px solid var(--accent); border-radius: 10px;
+    background: var(--card); color: var(--accent);
+    font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+  }
+  .controls #next { background: var(--accent); color: #fbf6ec; }
+  .controls button:disabled { opacity: .4; cursor: default; }
+  .count { font-size: 15px; color: var(--muted); }
+</style>
+</head>
+<body>
+<section class="area2" aria-label="Area 2 timeline">
+  <p class="eyebrow">Show Tech 3 Ways · Area 2</p>
+  <h1>Dedekind Invents the Key Definition for Writing Programs</h1>
+  <p class="formula">The successor function: <b>S(n) = n + 1</b>. Click a year, or press Next to step forward.</p>
+
+  <div class="track-wrap">
+    <div class="track" id="track" role="tablist" aria-label="Timeline years"></div>
+  </div>
+
+  <article class="event" id="event" aria-live="polite"></article>
+
+  <div class="controls">
+    <button id="prev" type="button">‹ Previous</button>
+    <span class="count" id="count"></span>
+    <button id="next" type="button">Next ›</button>
+  </div>
+</section>
+
+<script>
+  // One array holds every event: adding an event is one new entry.
+  const events = [
+    {
+      year: 1872, who: "Dedekind", title: "Continuity and Irrational Numbers",
+      text: "Dedekind defines the real numbers with “cuts”: each way of splitting the rational numbers into a lower and an upper part gives exactly one number.",
+      source: { label: "Dedekind, Essays on the Theory of Numbers (1901 translation)", url: "https://archive.org/details/essaysintheoryof00dedeuoft" }
+    },
+    {
+      year: 1874, who: "Cantor", title: "Not every infinity can be counted",
+      text: "Cantor proves the real numbers cannot be listed one after another, the way the counting numbers can.",
+      source: { label: "Cantor, Journal für die reine und angewandte Mathematik 77 (1874)", url: "https://en.wikipedia.org/wiki/Cantor%27s_first_set_theory_article" }
+    },
+    {
+      year: 1883, who: "Cantor", title: "Foundations of set theory",
+      quote: "The essence of mathematics lies in its freedom.",
+      text: "Cantor defends working with infinite sets as real mathematical objects.",
+      source: { label: "Cantor, Grundlagen einer allgemeinen Mannigfaltigkeitslehre (1883)", url: "https://en.wikipedia.org/wiki/Georg_Cantor" }
+    },
+    {
+      year: 1886, who: "Kronecker", title: "Start from the integers",
+      quote: "God made the integers; all else is the work of man.",
+      text: "Kronecker pushes back on the new infinite mathematics: everything should be built from the counting numbers.",
+      source: { label: "Kronecker, 1886 lecture in Berlin, reported by H. Weber (1893)", url: "https://en.wikipedia.org/wiki/Leopold_Kronecker" }
+    },
+    {
+      year: 1888, who: "Dedekind", title: "What are numbers, and what should they be?",
+      quote: "In science nothing capable of proof ought to be accepted without proof.",
+      text: "Dedekind builds the counting numbers from one rule: every number n has exactly one next number, S(n) = n + 1. Every i = i + 1 in a program uses this idea.",
+      source: { label: "Dedekind, Was sind und was sollen die Zahlen? (1888)", url: "https://archive.org/details/essaysintheoryof00dedeuoft" }
+    },
+    {
+      year: 1895, who: "Cantor", title: "Transfinite numbers",
+      text: "Cantor publishes the first part of his theory of transfinite numbers, which gives sizes to infinite sets.",
+      source: { label: "Cantor, Mathematische Annalen 46 (1895)", url: "https://en.wikipedia.org/wiki/Transfinite_number" }
+    }
+  ];
+
+  const track = document.getElementById("track");
+  const card = document.getElementById("event");
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  const count = document.getElementById("count");
+  let current = 0; // array index; the visitor sees n = current + 1
+
+  // Build one year button per event.
+  const chips = events.map((ev, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "year";
+    b.setAttribute("role", "tab");
+    b.innerHTML = `<b>${ev.year}</b><span>${ev.who}</span>`;
+    b.addEventListener("click", () => show(i));
+    track.appendChild(b);
+    return b;
+  });
+
+  function show(i, smooth = true) {
+    current = i;
+    const ev = events[i];
+    const n = i + 1;
+
+    chips.forEach((c, k) => c.setAttribute("aria-selected", k === i ? "true" : "false"));
+    chips[i].scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "nearest", inline: "center" });
+
+    card.innerHTML =
+      `<p class="event-meta">${ev.year} · ${ev.who}</p>` +
+      `<h2>${ev.title}</h2>` +
+      (ev.quote ? `<blockquote>“${ev.quote}”</blockquote>` : "") +
+      `<p class="text">${ev.text}</p>` +
+      `<p class="source">Source: <a href="${ev.source.url}" target="_blank" rel="noopener">${ev.source.label}</a></p>`;
+
+    count.textContent = `Event ${n} of ${events.length}`;
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === events.length - 1;
+    nextBtn.textContent = nextBtn.disabled ? "End of timeline" : `Next › S(${n}) = ${n + 1}`;
+  }
+
+  prevBtn.addEventListener("click", () => { if (current > 0) show(current - 1); });
+  nextBtn.addEventListener("click", () => { if (current < events.length - 1) show(current + 1); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") nextBtn.click();
+    if (e.key === "ArrowLeft") prevBtn.click();
+  });
+
+  show(0, false);
+</script>
+</body>
+</html>
