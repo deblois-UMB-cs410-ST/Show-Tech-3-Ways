@@ -38,9 +38,29 @@
     				document.getElementById("timeDisplay").innerHTML = "1942: The first automatic electronic digital computer known as the Atanasoff-Berry computer (ABC) was successfully tested. It was first concieved in 1937 and built by John Vincent Atanasoff and Clifford Berry. It was not programmable or Turing complete making it contentious in the question of the first electronic computer, with many merely considering it the first arithmetic logic unit (ALU)--which is integrated into every modern processor's design.";
         			tl = 4;
     			}
-			 else if(num === 5){
+			else if(num === 5){
                                 document.getElementById("timeDisplay").innerHTML = "1948: The programming language Plankalk&#252;l--developed by Konrad Zuse from 1942 to 1945--is published. It is considered the first high level programming language designed for a computer.";
                                 tl = 5;
+                        }
+			else if(num === 6){
+                                document.getElementById("timeDisplay").innerHTML = "1872: Richard Dedekind publishes \"Continuity and Irrational Numbers,\" defining the real numbers with \"cuts\": each way of splitting the rational numbers into a lower and an upper part gives exactly one number.";
+                                tl = 6;
+                        }
+			else if(num === 7){
+                                document.getElementById("timeDisplay").innerHTML = "1874: Georg Cantor proves the real numbers can't be listed one by one the way the counting numbers can, which shows some infinities are bigger than others.";
+                                tl = 7;
+                        }
+			else if(num === 8){
+                                document.getElementById("timeDisplay").innerHTML = "1886: In a Berlin lecture, Leopold Kronecker says \"God made the integers; all else is the work of man,\" arguing that all of math should be built from the counting numbers.";
+                                tl = 8;
+                        }
+			else if(num === 9){
+                                document.getElementById("timeDisplay").innerHTML = "1888: Dedekind publishes \"What Are Numbers and What Should They Be?\", defining the natural numbers with the successor function S(n) = n + 1 and induction. It's the idea behind every i = i + 1 in a program, and Peano turned it into his axioms a year later.";
+                                tl = 9;
+                        }
+			else if(num === 10){
+                                document.getElementById("timeDisplay").innerHTML = "1895: Cantor publishes \"Contributions to the Founding of the Theory of Transfinite Numbers,\" giving sizes to infinite sets with his aleph numbers.";
+                                tl = 10;
                         }
 			else {
 				document.getElementById("timeDisplay").innerHTML = "that shouldn't happen";
@@ -51,7 +71,12 @@
 	<p id="timeDisplay">Select a Year</p>
  	<div class="btn-group">
                 <button type="button" onclick="timeLine(1)">1843</button>
-                <button type="button" onclick="timeLine(2)">1889</button>
+		<button type="button" onclick="timeLine(6)">1872</button>
+                <button type="button" onclick="timeLine(7)">1874</button>
+                <button type="button" onclick="timeLine(8)">1886</button>
+                <button type="button" onclick="timeLine(9)">1888</button>
+		<button type="button" onclick="timeLine(2)">1889</button>
+                <button type="button" onclick="timeLine(10)">1895</button>
                 <button type="button" onclick="timeLine(3)">1936</button>
                 <button type="button" onclick="timeLine(4)">1942</button>
 		<button type="button" onclick="timeLine(5)">1948</button>
@@ -59,17 +84,22 @@
 	<p>"I regard the whole of arithmetic as a necessary, or at least natural, consequence of the simplest arithmetic act, that of counting, and counting itself as nothing else than the successive creation of the infinite series of positive integers in which each individual is defined by the one immediately preceding;"</p>
 	<p>"In science nothing capable of proof ought to be accepted without proof."</p>
 	<p>Sources</p>
-	<a href="https://en.wikipedia.org/wiki/Successor_function">Wikipedia Successor Function</a>
-	<a href="https://en.wikipedia.org/wiki/Dedekind-infinite_set">Wikipedia Dedekind-Infinite</a>
-	<a href="https://graphsearch.epfl.ch/en/concept/1074742">Graphsearch Dedekind-Infinite</a>
-	<a href="https://archive.org/details/essaysintheoryof00dedeuoft/mode/2up">Dedekind Essays</a>
+	<a href="https://en.wikipedia.org/wiki/Successor_function">-Wikipedia Successor Function</a>
+	<a href="https://en.wikipedia.org/wiki/Dedekind-infinite_set">-Wikipedia Dedekind-Infinite</a>
+	<a href="https://graphsearch.epfl.ch/en/concept/1074742">-Graphsearch Dedekind-Infinite</a>
+	<a href="https://archive.org/details/essaysintheoryof00dedeuoft/mode/2up">-Dedekind Essays Theory of Numbers</a>
 	<p></p>
-	<a href="https://www.computer.org/publications/tech-news/insider-membership-news/timeline-of-programming-languages">Computer.org List of Programming Milestones</a>
-	<a href="https://en.wikipedia.org/wiki/Note_G">Wikipedia NoteG</a>
-	<a href="https://en.wikipedia.org/wiki/Peano_axioms">Wikipedia Peano Axioms</a>
-	<a href="https://en.wikipedia.org/wiki/Turing_machine">Wikipedia Turing Machine</a>
-	<a href="https://en.wikipedia.org/wiki/Atanasoff%E2%80%93Berry_computer">Wikipedia Atanasoff-Berry Computer</a>
-	<a href="https://en.wikipedia.org/wiki/Plankalk%C3%BCl">Wikipedia Plankalk&#252;l</a>
+	<a href="https://www.computer.org/publications/tech-news/insider-membership-news/timeline-of-programming-languages">-Computer.org List of Programming Milestones</a>
+	<a href="https://en.wikipedia.org/wiki/Note_G">-Wikipedia NoteG</a>
+	<a href="https://en.wikipedia.org/wiki/Dedekind_cut">-Wikipedia Dedekind Cut</a>
+	<a href="https://en.wikipedia.org/wiki/Cantor's_first_set_theory_article">-Wikipedia Cantor's First Theory</a>
+	<a href="https://en.wikipedia.org/wiki/Leopold_Kronecker">-Wikipedia Leopold Kronecker</a>
+	<p></p>
+	<a href="https://en.wikipedia.org/wiki/Aleph_number">-Wikipedia Aleph Number</a>
+	<a href="https://en.wikipedia.org/wiki/Peano_axioms">-Wikipedia Peano Axioms</a>
+	<a href="https://en.wikipedia.org/wiki/Turing_machine">-Wikipedia Turing Machine</a>
+	<a href="https://en.wikipedia.org/wiki/Atanasoff%E2%80%93Berry_computer">-Wikipedia Atanasoff-Berry Computer</a>
+	<a href="https://en.wikipedia.org/wiki/Plankalk%C3%BCl">-Wikipedia Plankalk&#252;l</a>
     </section>
     <section>
       <!--<h1>Show Minnie Front-End and Back-End</h1>-->
