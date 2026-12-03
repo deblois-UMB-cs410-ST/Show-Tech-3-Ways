@@ -23,6 +23,4 @@ prev.addEventListener("click", _ => {
   }
  slides[active_index].classList.toggle("active");
  // console.log("prev", active_index);  // tests functionality (test passed))
-
- 
 });
