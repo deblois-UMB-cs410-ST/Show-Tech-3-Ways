@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Show Tech 3 Ways</title>
+    <style>
+        body {
+            position: relative;
+            background-color: #ffd6d6;
+            text-align: center;
+            margin: 0;
+            padding: 16px 2vw 32px;
+        }
+
+        .home {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            padding: 6px 14px;
+            border: 2px solid #222;
+            border-radius: 6px;
+            background: white;
+            color: black;
+            font: bold 15px sans-serif;
+            text-decoration: none;
+        }
+
+        h1 {
+            margin: 24px 0 18px;
+            font-size: 3rem;
+        }
+
+        hr {
+            border: 0;
+            border-top: 2px solid #222;
+            width: 80%;
+            margin: 20px auto;
+        }
+
+        .plot {
+            position: relative;
+            height: 38vw;
+            min-height: 300px;
+            margin-bottom: 24px;
+            border: 2px solid #222;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        iframe {
+            position: absolute;
+            border: 0;
+            background: white;
+        }
+
+        .contributors {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .contributors p {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="home" href="../index.html">Home</a>
+
+    <section>
+        <h1>Show Tech 3 Ways</h1>
+    </section>
+
+    <hr>
+
+    <section>
+        <div class="plot" id="plot">
+
+            <svg>
+                <defs>
+                    <linearGradient id="gradient">
+                        <stop offset="0%" stop-color="#ff1f1f"></stop>
+                        <stop offset="50%" stop-color="#1f8fd1"></stop>
+                        <stop offset="100%" stop-color="#16a34a"></stop>
+                    </linearGradient>
+                </defs>
+                <polygon id="fill" fill="url(#gradient)"
+                    points="0,219.5 18.6,217.09594745866434 37.2,214.65962623696154 55.8,212.19060320470214 74.4,209.6884394179554 93,207.15269004101353 111.6,204.58290426730878 130.2,201.97862523926878 148.8,199.33938996709605 167.4,196.66472924645782 186,193.95416757507047 204.6,191.20722306816455 223.2,188.4234073728151 241.8,185.6022255811222 260.4,182.74317614222593 279,179.84575077314037 297.6,176.90943436839103 316.2,173.93370490843907 334.8,170.91803336687644 353.4,167.8618836163755 372,164.7647123333758 390.6,161.625968901492 409.2,158.44509531362525 427.8,155.22152607275987 446.4,151.95468809142972 465,148.64400058983398 483.6,145.2888749925861 502.2,141.88871482407674 520.8,138.4429156024318 539.4,134.9508647320476 558,131.41194139468323 576.6,127.82551643909143 595.2,124.1909522691676 613.8,120.50760273059794 632.4,116.77481299598549 651,112.99191944843517 669.6,109.1582495635753 688.2,105.27312178999595 706.8,101.33584542808276 725.4,97.34572050722363 744,93.30203766136816 762.6,89.20407800291588 781.2,85.05111299491219 799.8,80.8424043215289 818.4,76.577203756806 837,72.2547530316318 855.6,67.87428369893749 874.2,63.435016997082414 892.8,58.936163711405385 911.4,54.376924033917874 930,49.756487421113604 948.6,45.07403244987009 967.2,40.32872667141555 985.8,35.519726463335985 1004.4,30.64617687959509 1023,25.70721149854225 1041.6,20.701952268879552 1060.2,15.629509353561076 1078.8,10.488980971598153 1097.4,5.2794532377392045 1116,-2.842170943040401e-14 1116,439 1097.4,433.7205467622608 1078.8,428.51101902840185 1060.2,423.37049064643895 1041.6,418.29804773112045 1023,413.2927885014577 1004.4,408.3538231204049 985.8,403.480273536664 967.2,398.67127332858445 948.6,393.92596755012994 930,389.2435125788864 911.4,384.6230759660821 892.8,380.06383628859464 874.2,375.5649830029176 855.6,371.12571630106254 837,366.7452469683682 818.4,362.422796243194 799.8,358.1575956784711 781.2,353.94888700508784 762.6,349.7959219970841 744,345.69796233863184 725.4,341.65427949277637 706.8,337.66415457191727 688.2,333.72687821000403 669.6,329.8417504364247 651,326.00808055156483 632.4,322.2251870040145 613.8,318.4923972694021 595.2,314.8090477308324 576.6,311.1744835609086 558,307.58805860531675 539.4,304.0491352679524 520.8,300.5570843975682 502.2,297.1112851759233 483.6,293.7111250074139 465,290.355999410166 446.4,287.0453119085703 427.8,283.77847392724016 409.2,280.55490468637475 390.6,277.374031098508 372,274.23528766662423 353.4,271.1381163836245 334.8,268.08196663312356 316.2,265.0662950915609 297.6,262.09056563160897 279,259.15424922685963 260.4,256.25682385777407 241.8,253.3977744188778 223.2,250.5765926271849 204.6,247.79277693183545 186,245.04583242492953 167.4,242.33527075354218 148.8,239.66061003290395 130.2,237.02137476073122 111.6,234.41709573269122 93,231.84730995898647 74.4,229.3115605820446 55.8,226.80939679529786 37.2,224.34037376303846 18.6,221.90405254133566 0,219.5">
+                </polygon>
+                <polyline id="top" fill="none" stroke="black" stroke-width="5"
+                    points="0,219.5 18.6,217.09594745866434 37.2,214.65962623696154 55.8,212.19060320470214 74.4,209.6884394179554 93,207.15269004101353 111.6,204.58290426730878 130.2,201.97862523926878 148.8,199.33938996709605 167.4,196.66472924645782 186,193.95416757507047 204.6,191.20722306816455 223.2,188.4234073728151 241.8,185.6022255811222 260.4,182.74317614222593 279,179.84575077314037 297.6,176.90943436839103 316.2,173.93370490843907 334.8,170.91803336687644 353.4,167.8618836163755 372,164.7647123333758 390.6,161.625968901492 409.2,158.44509531362525 427.8,155.22152607275987 446.4,151.95468809142972 465,148.64400058983398 483.6,145.2888749925861 502.2,141.88871482407674 520.8,138.4429156024318 539.4,134.9508647320476 558,131.41194139468323 576.6,127.82551643909143 595.2,124.1909522691676 613.8,120.50760273059794 632.4,116.77481299598549 651,112.99191944843517 669.6,109.1582495635753 688.2,105.27312178999595 706.8,101.33584542808276 725.4,97.34572050722363 744,93.30203766136816 762.6,89.20407800291588 781.2,85.05111299491219 799.8,80.8424043215289 818.4,76.577203756806 837,72.2547530316318 855.6,67.87428369893749 874.2,63.435016997082414 892.8,58.936163711405385 911.4,54.376924033917874 930,49.756487421113604 948.6,45.07403244987009 967.2,40.32872667141555 985.8,35.519726463335985 1004.4,30.64617687959509 1023,25.70721149854225 1041.6,20.701952268879552 1060.2,15.629509353561076 1078.8,10.488980971598153 1097.4,5.2794532377392045 1116,-2.842170943040401e-14">
+                </polyline>
+                <polyline id="bottom" fill="none" stroke="black" stroke-width="5"
+                    points="0,219.5 18.6,221.90405254133566 37.2,224.34037376303846 55.8,226.80939679529786 74.4,229.3115605820446 93,231.84730995898647 111.6,234.41709573269122 130.2,237.02137476073122 148.8,239.66061003290395 167.4,242.33527075354218 186,245.04583242492953 204.6,247.79277693183545 223.2,250.5765926271849 241.8,253.3977744188778 260.4,256.25682385777407 279,259.15424922685963 297.6,262.09056563160897 316.2,265.0662950915609 334.8,268.08196663312356 353.4,271.1381163836245 372,274.23528766662423 390.6,277.374031098508 409.2,280.55490468637475 427.8,283.77847392724016 446.4,287.0453119085703 465,290.355999410166 483.6,293.7111250074139 502.2,297.1112851759233 520.8,300.5570843975682 539.4,304.0491352679524 558,307.58805860531675 576.6,311.1744835609086 595.2,314.8090477308324 613.8,318.4923972694021 632.4,322.2251870040145 651,326.00808055156483 669.6,329.8417504364247 688.2,333.72687821000403 706.8,337.66415457191727 725.4,341.65427949277637 744,345.69796233863184 762.6,349.7959219970841 781.2,353.94888700508784 799.8,358.1575956784711 818.4,362.422796243194 837,366.7452469683682 855.6,371.12571630106254 874.2,375.5649830029176 892.8,380.06383628859464 911.4,384.6230759660821 930,389.2435125788864 948.6,393.92596755012994 967.2,398.67127332858445 985.8,403.480273536664 1004.4,408.3538231204049 1023,413.2927885014577 1041.6,418.29804773112045 1060.2,423.37049064643895 1078.8,428.51101902840185 1097.4,433.7205467622608 1116,439">
+                </polyline>
+            </svg>
+
+            <iframe
+                srcdoc="&lt;body style='margin:0;display:grid;place-items:center;height:100vh;font-size:100vw'&gt;T&lt;/body&gt;"
+                title="First Frame"
+                style="left: 189.72px; width: 22.4637px; height: 44.8467px; top: 197.077px; clip-path: polygon(0px 3.33104px, 100% 0px, 100% 100%, 0px calc(100% - 3.33104px));"></iframe>
+            <iframe
+                srcdoc="&lt;body style='margin:0;display:grid;place-items:center;height:100vh;font-size:100vw'&gt;E&lt;/body&gt;"
+                title="Second Frame"
+                style="left: 218.184px; width: 28.1564px; height: 55.1843px; top: 191.908px; clip-path: polygon(0px 4.26998px, 100% 0px, 100% 100%, 0px calc(100% - 4.26998px));"></iframe>
+            <iframe
+                srcdoc="&lt;body style='margin:0;display:grid;place-items:center;height:100vh;font-size:100vw'&gt;C&lt;/body&gt;"
+                title="Third Frame"
+                style="left: 252.34px; width: 34.9877px; height: 67.9282px; top: 185.536px; clip-path: polygon(0px 5.45086px, 100% 0px, 100% 100%, 0px calc(100% - 5.45086px));"></iframe>
+            <iframe
+                srcdoc="&lt;body style='margin:0;display:grid;place-items:center;height:100vh;font-size:100vw'&gt;H&lt;/body&gt;"
+                title="Fourth Frame"
+                style="left: 293.328px; width: 43.1853px; height: 83.7235px; top: 177.638px; clip-path: polygon(0px 6.94908px, 100% 0px, 100% 100%, 0px calc(100% - 6.94908px));"></iframe>
+            <iframe
+                srcdoc="&lt;body style='margin:0;display:grid;place-items:center;height:100vh;font-size:100vw'&gt;&lt;/body&gt;"
+                title="Fifth Frame"
+                style="left: 342.513px; width: 53.0223px; height: 103.428px; top: 167.786px; clip-path: polygon(0px 8.86958px, 100% 0px, 100% 100%, 0px calc(100% - 8.86958px));"></iframe>
+            <iframe
+                srcdoc="&lt;body style='margin:0;display:grid;place-items:center;height:100vh;font-size:100vw'&gt;G&lt;/body&gt;"
+                title="Sixth Frame"
+                style="left: 401.536px; width: 64.8268px; height: 128.2px; top: 155.4px; clip-path: polygon(0px 11.3612px, 100% 0px, 100% 100%, 0px calc(100% - 11.3612px));"></iframe>
+            <iframe
+                srcdoc="&lt;body style='margin:0;display:grid;place-items:center;height:100vh;font-size:100vw'&gt;R&lt;/body&gt;"
+                title="Seventh Frame"
+                style="left: 472.362px; width: 78.9922px; height: 159.636px; top: 139.682px; clip-path: polygon(0px 14.6395px, 100% 0px, 100% 100%, 0px calc(100% - 14.6395px));"></iframe>
+            <iframe
+                srcdoc="&lt;body style='margin:0;display:grid;place-items:center;height:100vh;font-size:100vw'&gt;O&lt;/body&gt;"
+                title="Eighth Frame"
+                style="left: 557.355px; width: 95.9906px; height: 199.977px; top: 119.511px; clip-path: polygon(0px 19.0242px, 100% 0px, 100% 100%, 0px calc(100% - 19.0242px));"></iframe>
+            <iframe
+                srcdoc="&lt;body style='margin:0;display:grid;place-items:center;height:100vh;font-size:100vw'&gt;W&lt;/body&gt;"
+                title="Ninth Frame"
+                style="left: 659.345px; width: 116.389px; height: 252.445px; top: 93.2773px; clip-path: polygon(0px 25.0009px, 100% 0px, 100% 100%, 0px calc(100% - 25.0009px));"></iframe>
+            <iframe
+                srcdoc="&lt;body style='margin:0;display:grid;place-items:center;height:100vh;font-size:100vw'&gt;T&lt;/body&gt;"
+                title="Tenth Frame"
+                style="left: 781.734px; width: 140.866px; height: 321.796px; top: 58.602px; clip-path: polygon(0px 33.3291px, 100% 0px, 100% 100%, 0px calc(100% - 33.3291px));"></iframe>
+            <iframe
+                srcdoc="&lt;body style='margin:0;display:grid;place-items:center;height:100vh;font-size:100vw'&gt;H&lt;/body&gt;"
+                title="Eleventh Frame"
+                style="left: 928.6px; width: 170.24px; height: 415.254px; top: 11.8732px; clip-path: polygon(0px 45.2331px, 100% 0px, 100% 100%, 0px calc(100% - 45.2331px));"></iframe>
+
+        </div>
+    </section>
+
+    <section>
+        <h2>Summary</h2>
+        <p>The graph above represents how technology has grown over the past
+            century. Starting with the first modern computers being invented in the
+            1940s, technology has rapidly expanded in the decades since. Devices
+            like smartphones that fit in your pockets today would have taken up many
+            rooms to compete with that amount of computing power. Along the way,
+            inventions like the transistor, personal computer systems, and the
+            interent have revolutionized society, helped create new waves of growth,
+            and each building on the progress that came before it. The two lines in
+            the graph start together and spread wider as they m ove to the right,
+            signifying how growth begins slowly can speedy rapidly over time. The
+            more people evolve and build onto previous inventions and discoveries,
+            the more new pathways they unlock, which is why technology has not
+            simply kept growing but has kept speeding up, and that pace is likely to
+            continue.</p>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Contributors</h2>
+        <div class="contributors">
+            <p>Mace</p>
+            <p>Seafah</p>
+            <p>Ram</p>
+            <p>Arjun</p>
+            <p>Evelyn</p>
+            <p>Sohan</p>
+            <p>Holly</p>
+        </div>
+    </section>
+
+    <script src="./contributors.js"></script>
+
+
+
+</body>
+
+</html>

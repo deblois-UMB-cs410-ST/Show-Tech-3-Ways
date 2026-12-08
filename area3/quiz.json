@@ -1,0 +1,26 @@
+[
+	{
+		"question": "Minnie is a __?",
+		"answers": [
+			"personal internet server",
+			"website",
+			"client"
+		]
+	},
+	{
+		"question": "The laptop connects to the router over Wi-Fi\nto access a website hosted on the ___ server?",
+		"answers": [
+		  "desktop",
+			"school",
+			"cloud"
+		]
+	},
+	{	
+		"question": "The router transfers requests and responses between client and server,\nallowing users to browse the website through the _ network?",
+		"answers": [
+			"local",
+			"private",
+			"public"
+		]
+	}
+]

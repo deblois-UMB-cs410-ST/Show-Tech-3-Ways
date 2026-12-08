@@ -1,29 +1,94 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-  <title>Show me Tech</title>
-  <link rel="stylesheet" href="style.css">
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+    <title>Show me Tech</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./main.js" defer></script>
+    <script src="./carousel.js" defer></script>
 </head>
 
 <body>
+    <canvas id="canvas"></canvas>
+    <main>
 
-  <main>
-    <div class="carousl-container">
-        <div class="carousel-area1">
-          <a href="area1.html">Go to Area1</a>
-        </div>
+        <div class="main-container">
+            <!-- Title Container -->
+            <div class="title-container">
+                <a href="..">Home</a>
+                <div style="width: 15px;"></div>
+                <span class="title-text">Show Tech 3 Ways: Area 3</span>
+                <img src="../images/wifi_logo.png" class="wifi-logo">
+            </div>
 
-        <div class="carousel-area2">
-          <a href="area2.html">Go to Area2</a>
-        </div>
+            <!-- Carousel Container -->
+            <div class="carousel-container">
+                <!-- Minnie Container -->
+                <div class="minnie-container slide active">
+                    <div class="left-non-interactive">
+                        <div class="full-minnie">
+                            <span>Minnie Server Full Setup:</span>
+                            <img src="../images/full_setup.png" class="minnie-setup-img">
+                            <span>The laptop connects to the router over Wi-Fi to
+                                access a website hosted on the desktop server. The router transfers
+                                requests and responses between the laptop and server, allowing users to
+                                browse the website through the local network.</span>
+                        </div>
+                        <div class="cartoon-minnie-container">
+                            <img src="../images/cartoon_full_setup.png" class="cartoon-img">
+                        </div>
+                    </div>
 
-        <div class="carousel-area3">
-          <img src="https://ellow.io/wp-content/uploads/2026/10/Frontend-vs-Backend-edited.png">
-          <a href="area3.html">Go to Area3</a>
+                    <div class="right-interactive">
+                        <div class="top">
+                            <img src="../images/router.png" class="router">
+                            <span class="arrow-info">Click the arrows in numerical order</span>
+                        </div>
+
+                        <div class="middle">
+                            <div class="arrow-1"></div>
+                            <div class="arrow-4"></div>
+                            <div class="arrow-3"></div>
+                            <div class="arrow-2"></div>
+                        </div>
+
+                        <div class="bottom">
+                            <img src="../images/laptop.png" class="laptop">
+                            <div class="pop-info-container">
+                                <span class="pop-info">Default</span>
+                            </div>
+                            <img src="../images/minnie.png" class="minnie">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="slide">
+                    <img src="../images/minnie_3.png"/>
+                    <p>
+                        A personal desktop server transforms a standard computer into a centralized system for managing, processing, and distributing data and services across a network. It runs an operating system and background services that listen for incoming requests, process application logic, communicate with databases or local storage, and return responses to connected devices. Using networking protocols such as TCP/IP and HTTP/HTTPS, the server can host applications, manage databases, share files, and automate backups while using authentication and permissions to control access.
+                    </p>
+                </div>
+
+                <div class="slide">
+                    <section id="question_section"></section>
+                </div>
+
+                <!-- Button Container -->
+                <div class="button-container">
+                    <button id="prev" class="left-button">Previous</button>
+                    <button id="next" class="right-button">Next</button>
+                </div>
+
+
+            </div>
+
         </div>
-      
-    </div>
-  </main>
+    </main>
+
+
 
 </body>
 

@@ -1,218 +1,362 @@
-/* ====== AREA 1 ======*/
-
-
-
-/* ====== AREA 2 ======*/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ====== AREA 3 ======*/
-
-.title_container {
-  width: auto;
-  display: flex;
-  height: 25px;
-    /*delete this line later*/
-  flex-direction: row;
-  justify-content: center;
-  padding: 2px;
-  margin-bottom: 2px;
-
+.cursor {
+    cursor: none;
 }
 
-.title_border {
-  width: auto;
-  padding: 2px 4px;
-  border: 2px solid black;
-  border-radius: 6px;
+* {
+    color: black;
 }
 
-.title_text {
-  font-weight: bold;
+body {
+    display: grid;
+    grid-template-areas: "main";
+    background-color: white;
 }
 
-.wifi_logo {
-  height: 12px;
-  width: 15px;
+body>canvas:nth-child(1),
+body>main:nth-child(2) {
+    grid-row: 1 / 1;
+    grid-column: 1 / 1;
+}
+
+body>canvas:nth-child(1) {
+    position: absolute;
+    z-index: -69;
+}
+
+.slide:not(.active) {
+    display: none;
+}
+
+#question_section {
+    display: grid;
+    place-self: center;
+    gap: 3rem;
+}
+
+.question_div {
+    display: grid;
+    /* grid-auto-columns: max-content; */
+    /* grid-template-rows: 2.8rem; */
+    gap: 1.2rem;
+    /* grid-auto-rows: 3rem; */
+}
+
+.question_div>div:nth-child(1) {
+    display: grid;
+    gap: 1rem;
+    grid-auto-flow: column;
+}
+
+.question_div>div:nth-child(1)>span {
+    justify-self: start;
+}
+
+.question_div>div:nth-child(1)>output {
+    width: fit-content;
+    display: inline-grid;
+    grid-auto-flow: column;
+    place-content: space-around;
+    gap: 0.75rem;
+    justify-self: end;
+}
+
+.answers_div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+}
+
+.question_div>button {
+    margin: 0.1rem;
+    background: transparent;
+    /* color: ; */
+    border: solid black;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.main-container {
+    width: 1500px;
+    height: 710px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.title-container {
+    width: fit-content;
+    height: 5%;
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    border: 3px solid black;
+    border-radius: 6px;
+}
+
+.title-text {
+    font-weight: bold;
+}
+
+.wifi-logo {
+    height: auto;
+    width: 20px;
+}
+
+/* Carousel */
+.carousel-container {
+    width: 100%;
+    flex: 1;
+    border: 2px solid black;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
 
-.carousel_container {
-  width: auto;
-  height: 680px;
-  border: 2px solid black;
-  position: relative;
+/* Buttons */
+.button-container {
+    height: 7%;
+    display: flex;
+    justify-content: space-between;
 }
 
-.button_container {
-  display: flex;
-  width: auto;
-  position: absolute;
-  bottom: 0px;
-  left: 0px;
-  right: 0px;
-  justify-content: space-between;
-}
-
-.left_button, .right_button {
-  font-size: 16px;
-  background-color: lightblue;
-  padding: 5px;
+.left-button,
+.right-button {
+    font-size: 22px;
+    background-color: lightblue;
+    font-weight: bold;
 }
 
 
+.minnie-container {
+    height: 93%;
+    border-bottom: 2px solid black;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
 
-/*
-.area3_title {
-  width: 200px;
-  height: 30px;
-  border: 2px solid red;
-  margin: 0 auto;
-  padding-bottom: 10px;
+/* Left and Right Minnie */
+.left-non-interactive {
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+}
+
+.full-minnie {
+    height: 65%;
+    display: flex;
+    border-bottom: 2px solid black;
+    border-right: 2px solid black;
+    flex-direction: column;
+}
+
+.full-minnie>span {
+    padding: 6px;
+    flex-shrink: 0;
+}
+
+.minnie-setup-img {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    object-fit: fill;
+}
+
+.cartoon-minnie-container {
+    flex: 1;
+    border-right: 2px solid black;
+}
+
+.cartoon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
 }
 
 
-.full_setup_img {
-  width: 250px;
-  height: 250px;
-  position: center;
-  padding-top: 20px;
+.right-interactive {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
 }
 
-.minnie {
-  width: 250px;
-  height: 250px;
-  position: center;
+
+.top {
+    width: 100%;
+    height: 33%;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    position: relative;
+}
+
+.middle {
+    width: 100%;
+    height: 33%;
+    position: relative;
+    border-top: 2px solid black;
+    border-bottom: 2px solid black;
+}
+
+.bottom {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    grid-template-columns: 30% 40% 30%;
+    outline: 2px solid red;
+}
+
+.bottom>* {
+    outline: 1px solid green;
 }
 
 .router {
-  width: 250px;
-  height: 250px;
-  position: center;
+    flex: 1;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    left: 42%;
 }
 
 .laptop {
-  width: 250px;
-  height: 250px;
-  position: center;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
-.bottom_interactive_container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.middle_interactive_container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 400px;
-}
-
-.left_arrow {
-  width: 300px;
-  height: 100px;
-  transform: rotate(-25deg);
-}
-
-.right_arrow {
-  width: 300px;
-  height: 100px;
-  transform: rotate(25deg);
+.minnie {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 
 
-
-
-
-
-
-
-=====================
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.carousl-container {
-  display: flex;   
-    height: 700px;
-    width: 1510px;     
+.arrow-1,
+.arrow-2,
+.arrow-3,
+.arrow-4 {
+    width: 25%;
+    height: 100%;
+    background-color: black;
+    position: absolute;
+    clip-path: polygon(0 40%,
+            50% 40%,
+            50% 20%,
+            75% 50%,
+            50% 80%,
+            50% 60%,
+            0 60%);
+    cursor: pointer;
 }
 
-
-.carousel-area1, 
-.carousel-area2, 
-.carousel-area3 { 
-  display: flex;
-  flex-direction: column;    
-  width: 533px;
-  border: 2px solid black;
-  text-align: center;
+.arrow-1 {
+    left: 25%;
+    top: 20%;
+    transform-origin: 0 75%;
+    transform: rotate(-45deg);
 }
 
-
-.area3-slide1 {
-  height: 677px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  
+.arrow-4 {
+    left: 25%;
+    top: 20%;
+    transform: rotate(125deg);
 }
 
-
-.area3-photo img {
-  height: 350px;
-  width: 100%;
-  max-width: 100%;
+.arrow-3 {
+    left: 65%;
+    top: 40%;
+    transform-origin: 0 50%;
+    transform: rotate(-125deg);
 }
 
-.area3-description {
-  display: flex;
-  flex-direction: column;
-  height: 330px;
-  width: 100%;
-  max-width: 100%;
+.arrow-2 {
+    top: 20%;
+    left: 60%;
+    transform: rotate(55deg);
 }
 
-.area3-button {
-  height: 20px;
-  width: 100%;
-  max-width: 100%;
-  display: flex;
-  justify-content: space-between;
+.arrow-1::after {
+    position: absolute;
+    content: "1";
+    color: white;
+    top: 35%;
+    left: 25%;
+    font-size: 50px;
+    transform: rotate(45deg);
+    font-weight: bold;
+    font-family: Arial, sans-serif;
 }
 
-.minnie-info {
-  display: none;
+.arrow-2::after {
+    position: absolute;
+    content: "2";
+    color: white;
+    top: 35%;
+    left: 25%;
+    transform: rotate(-55deg);
+    font-weight: bold;
+    font-size: 50px;
+    font-family: Arial, sans-serif;
 }
 
-.minnie:hover .minnie-info {
-  display: block;
+.arrow-3::after {
+    position: absolute;
+    content: "3";
+    color: white;
+    top: 36%;
+    left: 29%;
+    transform: rotate(125deg);
+    font-weight: bold;
+    font-size: 50px;
+    font-family: Arial, sans-serif;
 }
 
+.arrow-4::after {
+    position: absolute;
+    content: "4";
+    color: white;
+    top: 37%;
+    left: 25%;
+    transform: rotate(235deg);
+    font-weight: bold;
+    font-size: 50px;
+    font-family: Arial, sans-serif;
+}
 
+.arrow-info {
+    position: absolute;
+    background-color: yellow;
+    padding: 4px;
+    top: 52%;
+    left: 6%;
+    font-size: 20px;
+    font-weight: bold;
+}
 
-*/
+.pop-info-container {
+    border: 2px solid blue;
+    width: 40%;
+    height: 20px;
+}
+
+.pop-info {
+    width: 20px;
+    height: 20px;
+    border: 2px solid red;
+    background-color: red;
+}

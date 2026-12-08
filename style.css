@@ -1,0 +1,42 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+	border: none;
+	outline: none;
+	padding: 0;
+}
+
+body {
+	display: grid;
+	width: 100vw;
+	height: 100vh;
+}
+
+
+body {
+	background-color: #ffd6d6;
+	text-align: center;
+}
+
+.iframe-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 1vw;
+}
+
+iframe {
+	border: 1px solid #ccc;
+	background-color: white;
+}
+
+.contributors {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 30px;
+}
+
+.contributors p {
+	margin: 0;
+}
