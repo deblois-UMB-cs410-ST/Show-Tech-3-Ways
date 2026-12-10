@@ -334,3 +334,66 @@ function draw_segment(x, y, radius, sides, angle, index) {
 	}
 }
 
+
+
+// Arrow clicked infos
+const arrow1 = document.querySelector(".arrow-1");
+const arrow2 = document.querySelector(".arrow-2");
+const arrow3 = document.querySelector(".arrow-3");
+const arrow4 = document.querySelector(".arrow-4");
+
+const popInfo = document.querySelector(".pop-info");
+
+arrow1.addEventListener("click", () => {
+    popInfo.textContent = "The laptop sends an HTTP request to the router through Wi-Fi.";
+	popInfo.style.fontWeight = "bold";
+});
+
+arrow2.addEventListener("click", () => {
+    popInfo.textContent = "The router forwards the HTTP request to the Minnie server through Ethernet.";
+	popInfo.style.fontWeight = "bold";
+});
+
+arrow3.addEventListener("click", () => {
+    popInfo.textContent = "The Minnie server processes the request and sends an HTTP response back to the router.";
+	popInfo.style.fontWeight = "bold";
+});
+
+arrow4.addEventListener("click", () => {
+    popInfo.textContent = "The router forwards the response to the laptop, and the browser displays the website.";
+	popInfo.style.fontWeight = "bold";
+});
+
+
+
+const demoButton = document.getElementById("demo-button");
+const demoText = document.getElementById("demo-text");
+
+let count = 0;
+
+demoButton.addEventListener("click", () => {
+    count++;
+    demoText.textContent = `You clicked ${count} times!`;
+});
+
+
+
+const cartoonImg = document.querySelector(".cartoon-img");
+const lightbox = document.querySelector(".lightbox");
+const expandedImg = document.querySelector(".expanded-img");
+const closeLightbox = document.querySelector(".close-lightbox");
+
+cartoonImg.addEventListener("click", () => {
+    expandedImg.src = cartoonImg.src;
+    lightbox.style.display = "flex";
+});
+
+closeLightbox.addEventListener("click", () => {
+    lightbox.style.display = "none";
+});
+
+lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) {
+        lightbox.style.display = "none";
+    }
+});

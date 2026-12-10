@@ -1,3 +1,4 @@
+/* Shared page, canvas, carousel, and quiz styles */
 .cursor {
     cursor: none;
 }
@@ -73,9 +74,8 @@ body>canvas:nth-child(1) {
     border: solid black;
 }
 
-*,
-*::before,
-*::after {
+/* Original Area 3 layout and interactive diagram */
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
@@ -105,8 +105,8 @@ body>canvas:nth-child(1) {
 }
 
 .wifi-logo {
-    height: auto;
-    width: 20px;
+  height: auto;
+  width: 20px;
 }
 
 /* Carousel */
@@ -127,11 +127,10 @@ body>canvas:nth-child(1) {
     justify-content: space-between;
 }
 
-.left-button,
-.right-button {
-    font-size: 22px;
-    background-color: lightblue;
-    font-weight: bold;
+.left-button, .right-button {
+  font-size: 22px;
+  background-color: lightblue;
+  font-weight: bold;
 }
 
 
@@ -158,7 +157,7 @@ body>canvas:nth-child(1) {
     flex-direction: column;
 }
 
-.full-minnie>span {
+.full-minnie > span {
     padding: 6px;
     flex-shrink: 0;
 }
@@ -180,6 +179,35 @@ body>canvas:nth-child(1) {
     height: 100%;
     object-fit: fill;
     display: block;
+    cursor: zoom-in;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.expanded-img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 30px;
+    right: 50px;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
 }
 
 
@@ -215,11 +243,10 @@ body>canvas:nth-child(1) {
     min-height: 0;
     display: flex;
     grid-template-columns: 30% 40% 30%;
-    outline: 2px solid red;
 }
 
-.bottom>* {
-    outline: 1px solid green;
+.bottom > * {
+    outline: 1px solid black;
 }
 
 .router {
@@ -230,37 +257,34 @@ body>canvas:nth-child(1) {
     left: 42%;
 }
 
-.laptop {
+.laptop, .minnie {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    display: block;
+}
+
+.laptop {
+    object-position: right center;
 }
 
 .minnie {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
+   object-position: left center;
 }
 
 
-
-.arrow-1,
-.arrow-2,
-.arrow-3,
-.arrow-4 {
+.arrow-1, .arrow-2, .arrow-3, .arrow-4 {
     width: 25%;
     height: 100%;
     background-color: black;
     position: absolute;
     clip-path: polygon(0 40%,
-            50% 40%,
-            50% 20%,
-            75% 50%,
-            50% 80%,
-            50% 60%,
-            0 60%);
+    50% 40%,
+    50% 20%,
+    75% 50%,
+    50% 80%,
+    50% 60%, 
+    0 60%
+    );
     cursor: pointer;
 }
 
@@ -349,14 +373,208 @@ body>canvas:nth-child(1) {
 }
 
 .pop-info-container {
-    border: 2px solid blue;
-    width: 40%;
-    height: 20px;
+    width: 50%;
+    height: 100%;
+}
+.pop-info {
+    display: block;
+    padding: 8px;
+    font-size: 18px;
+
 }
 
-.pop-info {
-    width: 20px;
-    height: 20px;
-    border: 2px solid red;
-    background-color: red;
+
+
+/* Slide 2 */
+.front-end-slide {
+    flex: 1;
+    min-height: 0;
+}
+
+.front-end-container {
+    height: 100%;
+    width: 100%;
+    border-bottom: 2px solid black;
+}
+
+.top-non-interactive {
+    height: 60%;
+    width: 100%;
+}
+
+
+.slide2-title {
+    height: 10%;
+    width: 100%;
+    border-bottom: 2px solid black;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    padding-top: 5px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.slide2-descriptions {
+    height: 90%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+}
+
+.rended-img {
+    margin-top: 4px;
+    height: 85%;
+    width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.render-description {
+    display: flex;
+    justify-content: center;
+}
+
+.website-img {
+    width: 35%;
+    height: 100%;
+    border-right: 2px solid black;
+}
+
+.html-css-js-details {
+    height: 100%;
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.HTML, .CSS, .JavaScript {
+    height: 30%;
+    margin-top: 4px;
+    margin-left: 4px;
+    margin-right: 4px;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.HTML {
+    background-color: #28221B;
+    border: 1px solid #855528;
+}
+
+.HTML h2 {
+    color: #D5793C;
+    font-size: 20px;
+    margin: 0;
+}
+
+.HTML p {
+    color: #DDDDDD;
+    font-size: 16px;
+    margin: 8px 0 0 0;
+}
+
+.CSS {
+    background-color: #1E2429;
+    border: 1px solid #445F7F;
+}
+
+.CSS h2 {
+    color: #4376C7;
+    font-size: 20px;
+    margin: 0;
+}
+
+.CSS p {
+    color: #DDDDDD;
+    font-size: 16px;
+    margin: 8px 0 0 0;
+}
+
+.JavaScript {
+    background-color: #26231B;
+    border: 1px solid #B19C5A;
+}
+
+.JavaScript h2 {
+    color: #AA8D39;
+    font-size: 20px;
+    margin: 0;
+}
+
+.JavaScript p {
+    color: #DDDDDD;
+    font-size: 16px;
+    margin: 8px 0 0 0;
+}
+
+.bottom-interactive {
+    width: 100%;
+    height: 40%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    padding: 8px;
+    box-sizing: border-box;
+    border-top: 2px solid black;
+}
+
+.show-html, .show-css, .show-js {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid gray;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.show-html h3,
+.show-css h3,
+.show-js h3 {
+    text-align: center;
+    margin: 0 0 8px 0;
+}
+
+.demo-html {
+    flex: 1;
+    background-color: white;
+    color: black;
+    padding: 8px;
+}
+
+.demo-css, .demo-js {
+    flex: 1;
+    background-color: #11151D;
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.demo-css h2, .demo-js h2 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.demo-css p, .demo-js p {
+    font-size: 14px;
+    color: #DDDDDD;
+}
+
+.demo-css button, .demo-js button {
+    background-color: #1767AC;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+}
+
+.demo-js button {
+    cursor: pointer;
 }
