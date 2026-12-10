@@ -39,8 +39,8 @@ function question_to_html(question) {
 
 		const correct = selected && question.answer(selected.value);
 
-		quiz.grade += Number(correct) * 2 - 1;
-		quiz.cursor_reward = quiz.grade === quiz.questions.length;
+		question.correct = correct;
+		quiz.update_cursor_reward();
 		// document.documentElement.classList.toggle("cursor", quiz.cursor_reward);
 		if (quiz.cursor_reward) console.log("Cursor Unlocked");
 
@@ -104,12 +104,16 @@ const quiz = {
 			prompt,
 			answers,
 			answer: answer => question.answers[0] === answer,
+			correct: false
 		};
 
 		this.questions.push(question);
 	},
 	ask: function ask(qindex = undefined) {
 		return this.questions[qindex ?? rint(this.questions.length)];
+	},
+	update_cursor_reward() {
+		this.cursor_reward = this.questions.every(q => q.correct);
 	},
 	questions: [],
 };

@@ -187,54 +187,55 @@
             <div class="destination-row"></div>
 
 
-        <div class="teammate-overlay">
+            <div class="teammate-overlay">
 
-            <!-- Area 2: preserve teammate section -->
-            <section class="teammate-panel">
-                <style>
-                    .click-me-button {
-                        display: inline-block;
-                        background: #9aa3ad;
-                        color: #1f2933;
-                        font-weight: bold;
-                        text-decoration: none;
-                        padding: 10px 20px;
-                        border: 2px solid #6b7580;
-                        border-radius: 6px;
-                        cursor: pointer;
-                    }
-                </style>
+                <!-- Area 2: preserve teammate section -->
+                <section class="teammate-panel">
+                    <style>
+                        .click-me-button {
+                            display: inline-block;
+                            background: #9aa3ad;
+                            color: #1f2933;
+                            font-weight: bold;
+                            text-decoration: none;
+                            padding: 10px 20px;
+                            border: 2px solid #6b7580;
+                            border-radius: 6px;
+                            cursor: pointer;
+                        }
+                    </style>
 
-                <div class="carousel-area2" style="display: flex; flex-direction: column; align-items: center;">
-                    <a href="../ST2" style="width: 100%; height: 100%; justify-self: center;"><img src="./images/dedekind.png" style="width: 100%; height: 100%;"></a>
-                    <a class="click-me-button" href="../ST2">Click me!</a>
-                </div>
-            </section>
+                    <div class="carousel-area2" style="display: flex; flex-direction: column; align-items: center;">
+                        <a href="../ST2" style="width: 100%; height: 100%; justify-self: center;"><img
+                                src="./images/dedekind.png" style="width: 100%; height: 100%;"></a>
+                        <a class="click-me-button" href="../ST2">Click me!</a>
+                    </div>
+                </section>
 
-            <!-- Area 3: Minnie server -->
-            <section class="teammate-panel">
-                <div class="carousel-area3">
+                <!-- Area 3: Minnie server -->
+                <section class="teammate-panel">
+                    <div class="carousel-area3">
 
-                    <div class="area3-slide1">
-                        <div class="area3-photo">
-                            <a href="./area3/"><img src="./images/full_for_area1.png" class="full-for-area1"></a>
+                        <div class="area3-slide1">
+                            <div class="area3-photo">
+                                <a href="./area3/"><img src="./images/full_for_area1.png" class="full-for-area1"></a>
+                            </div>
+
+                            <div class="area3-description">
+                                <header>Minnie</header>
+                                <p>Minnie is a personal internet server.</p>
+                                <p>More descriptions to be added...</p>
+                            </div>
                         </div>
 
-                        <div class="area3-description">
-                            <header>Minnie</header>
-                            <p>Minnie is a personal internet server.</p>
-                            <p>More descriptions to be added...</p>
+                        <div class="go-to-area3">
+                            <a href="./area3/">Explore Area3</a>
                         </div>
+
                     </div>
+                </section>
 
-                    <div class="go-to-area3">
-                        <a href="./area3/">Explore Area3</a>
-                    </div>
-
-                </div>
-            </section>
-
-        </div>
+            </div>
 
 
     </main>
@@ -275,7 +276,7 @@
                     link.href = "tourism-gallery/" + galleryPages[index];
 
                     const photo = document.createElement("img");
-                    photo.src = "tourism-gallery/" + image.src;
+                    photo.src = "images/" + image.src;
                     photo.alt = image.alt;
                     photo.loading = "lazy";
 

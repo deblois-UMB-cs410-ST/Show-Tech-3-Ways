@@ -1,6 +1,11 @@
 
 document.addEventListener("DOMContentLoaded", function () {
-  const overlay = document.createElement("div");
+  const overlay = document.getElementById("attraction-lightbox");
+
+  if (overlay == null) {
+    throw new Error("overlay is null!");
+  }
+
   overlay.id = "attraction-lightbox";
 
   overlay.innerHTML = `
@@ -23,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
   `;
 
-  document.body.appendChild(overlay);
+  // document.body.appendChild(overlay);
 
   const largeImage = document.getElementById("attraction-large");
   const title = document.getElementById("attraction-name");
