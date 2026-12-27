@@ -56,13 +56,93 @@
                         <div class="bottom">
                             <img src="../images/laptop.png" class="laptop">
                             <div class="pop-info-container">
-                                <span class="pop-info">Default</span>
+                                <span class="pop-info"><strong>How does a website request work?</strong><br> Click the arrows in numerical order to explore how a laptop requests a website from the Minnie server and receives a response through the router.</span>
                             </div>
                             <img src="../images/minnie.png" class="minnie">
                         </div>
 
                     </div>
 
+                </div>
+
+                <div class="slide front-end-slide">
+                    <div class="front-end-container">
+                        <div class="top-non-interactive">
+                            <p class="slide2-title">Minnie - How It Works (Front-End)</p>
+                            <div class="slide2-descriptions">
+                                <div class="website-img">
+                                    <img src="../images/slide2-img.png" class="rended-img">
+                                    <p class="render-description">An example of website rendered in the client's browser</p>
+                                </div>
+                                <section class="html-css-js-details">
+                                    <div class="HTML">
+                                        <h2>HTML -- Structure</h2>
+                                        <p>
+                                            HTML defines the structure and content of a webpage, including
+                                            headings, paragraphs, images, links, and buttons. In the Minnie
+                                            website, HTML creates the welcome message, server title, and
+                                            "Click to explore" button. It serves as the foundation of the
+                                            webpage.
+                                        </p>
+                                    </div>
+
+                                    <div class="CSS">
+                                        <h2>CSS -- Appearance</h2>
+                                        <p>
+                                            CSS controls the visual appearance and layout of a webpage,
+                                            including colors, fonts, spacing, borders, and positioning.
+                                            In the Minnie website, CSS is responsible for the dark background,
+                                            blue button, rounded corners, and centered content. It makes
+                                            the webpage visually appealing and organized.
+                                        </p>
+                                    </div>
+
+                                    <div class="JavaScript">
+                                        <h2>JavaScript -- Behavior</h2>
+                                        <p>
+                                            JavaScript adds functionality and interactivity to a webpage.
+                                            It allows the browser to respond to user actions such as clicking
+                                            buttons, navigating between pages, and interacting with quizzes.
+                                            For example, JavaScript can make the "Click to explore" button
+                                            respond to a user's click and dynamically update the content.
+                                        </p>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+
+                        <div class="bottom-interactive">
+                            <div class="show-html">
+                                <h3>HTML Only</h3>
+
+                                <div class="demo-html">
+                                    <h2>Welcome to Minnie!</h2>
+                                    <p>This website is hosted on our local server.</p>
+                                    <button>Click me</button>
+                                </div>
+                            </div>
+
+                            <div class="show-css">
+                                <h3>HTML + CSS</h3>
+
+                                <div class="demo-css">
+                                    <h2>Welcome to Minnie!</h2>
+                                    <p>This website is hosted on our local server.</p>
+                                    <button>Click me</button>
+                                </div>
+                            </div>
+
+                            <div class="show-js">
+                                <h3>HTML + CSS + JavaScript</h3>
+
+                                <div class="demo-js">
+                                    <h2 id="demo-title">Welcome to Minnie!</h2>
+                                    <p id="demo-text">This website is hosted on our local server.</p>
+                                    <button id="demo-button">Click me</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="slide">
@@ -88,7 +168,11 @@
         </div>
     </main>
 
-
+    <!-- Pop image -->
+    <div class="lightbox">
+        <span class="close-lightbox">Close</span>
+        <img class="expanded-img">
+    </div>
 
 </body>
 
